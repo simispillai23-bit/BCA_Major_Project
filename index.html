@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Classifier - Final Major Project</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Password Strength Classifier</h1>
+      <p class="subtitle">
+        Final major project with real-time validation, entropy analysis, crack-time estimation,
+        blacklist detection, password generation, and demo signup/login.
+      </p>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Enter username">
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="password">Password</label>
+          <span class="info-icon">
+            <i class="fa-solid fa-circle-info"></i>
+            <span class="tooltip-box">
+              <strong>Password Requirements</strong>
+              <span>• Password must contain at least 12 characters</span>
+              <span>• Password must contain at least 1 uppercase letter</span>
+              <span>• Password must contain atleast 1 lowercase letter</span>
+              <span>• Password must contain at least 1 number</span>
+              <span>• Password must contain at least 1 special character</span>
+              <span>• Password should not contain the username</span>
+              <span>• Password should not be a commonly used one</span>
+              <span>• Password should not contain sequences or repeated patterns</span>
+              <span>• Password should not be reused or too similar to old passwords during signup</span>
+            </span>
+          </span>
+        </div>
+
+        <div class="password-wrapper">
+          <input id="password" type="password" placeholder="Enter password">
+          <button type="button" class="eye-btn" onclick="togglePassword()" aria-label="Show or hide password">
+            <i id="eyeIcon" class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+
+        <div id="unmetRequirements" class="unmet-requirements"></div>
+      </div>
+
+      <div class="strength-section">
+        <p id="strengthText" class="strength-text">Strength:</p>
+        <div class="progress-bg">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <section class="analysis-grid">
+        <div class="mini-card">
+          <h3>Entropy</h3>
+          <p id="entropyText">0 bits</p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Crack-Time Estimate</h3>
+          <p id="crackTimeText">N/A</p>
+        </div>
+      </section>
+
+      <section class="feedback-box">
+        <h3>Smart Recommendation</h3>
+        <p id="recommendationText">Enter a password to receive guidance.</p>
+      </section>
+
+      <section class="generator-box">
+        <h3>Password Generator</h3>
+
+        <label for="difficulty">Difficulty Mode</label>
+        <select id="difficulty">
+          <option value="easy">Easy - 12 characters</option>
+          <option value="medium">Medium - 16 characters</option>
+          <option value="strong">Strong - 20 characters</option>
+        </select>
+
+        <button type="button" onclick="generatePassword()" class="primary-btn">
+          Generate Password
+        </button>
+
+        <p id="generatedPassword" class="generated-password"></p>
+      </section>
+
+      <section class="demo-box">
+        <h3>Signup / Login Demo</h3>
+        <p class="small-note">
+          Signup validates password strength. Login checks the saved local demo username and password.
+        </p>
+
+        <div class="button-row">
+          <button type="button" onclick="signupDemo()" class="primary-btn">Signup Demo</button>
+          <button type="button" onclick="loginDemo()" class="secondary-btn">Login Demo</button>
+        </div>
+
+        <p id="demoMessage" class="demo-message"></p>
+      </section>
+
+     <!-- <p class="footer-note">
+        Academic major project only. This application demonstrates password quality analysis and secure password guidance in a local browser environment.
+      </p> -->
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
